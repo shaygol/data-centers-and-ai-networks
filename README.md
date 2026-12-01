@@ -1,6 +1,6 @@
 # Data Center Networks & AI
 
-Course 361.2.2460, Semester A 2026. Covers scalable data center architectures, hyperscale Clos fabrics, lossless RDMA transports (RoCEv2, PFC, DCQCN), distributed congestion control, and network fabrics for large-scale AI/LLM clusters.
+Covers scalable data center architectures, hyperscale Clos fabrics, lossless RDMA transports (RoCEv2, PFC, DCQCN), distributed congestion control, and network fabrics for large-scale AI/LLM clusters.
 
 ---
 
