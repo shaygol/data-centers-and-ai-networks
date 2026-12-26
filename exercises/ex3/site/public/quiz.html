@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יחידה 3: שאלות על Jupiter Rising</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--text:#1d1f23;--muted:#5f636b;--line:#dcd9d2;--accent:#1f4e79;--ok:#1d6b43;--okbg:#e8f3ec;--bad:#a3362b;--badbg:#f9ebe9;--soft:#f1efea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--card:#1d2025;--text:#e7e5e0;--muted:#a3a7ae;--line:#343840;--accent:#8ab8e6;--ok:#7fcfa0;--okbg:#19301f;--bad:#f0998e;--badbg:#38201d;--soft:#24282e}}
+:root[data-theme="dark"]{--bg:#15171a;--card:#1d2025;--text:#e7e5e0;--muted:#a3a7ae;--line:#343840;--accent:#8ab8e6;--ok:#7fcfa0;--okbg:#19301f;--bad:#f0998e;--badbg:#38201d;--soft:#24282e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 "Assistant","Segoe UI",system-ui,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 16px 64px}
+header{margin-bottom:32px;border-bottom:2px solid var(--text);padding-bottom:16px}
+header .course{color:var(--muted);font-size:15px;margin:0}
+h1{font-size:28px;line-height:1.3;margin:4px 0 8px}
+header p{margin:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 22px 20px;margin-bottom:22px}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px;margin-bottom:6px}
+.meta b{color:var(--accent)}
+h2{font-size:18px;line-height:1.55;font-weight:600;margin:0 0 14px}
+bdi,.en{unicode-bidi:isolate}
+fieldset{border:0;margin:0;padding:0}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+input[type=radio]{accent-color:var(--accent);margin:6px 0 0;flex:none;width:16px;height:16px}
+.opt .k{font-weight:700;flex:none;min-width:1.2em}
+table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:16px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th{background:var(--soft);font-weight:600;font-size:14px}
+table.pick tbody tr{cursor:pointer}
+table.pick td.sel{white-space:nowrap;width:1%}
+table.pick td.sel label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-weight:700}
+figure{margin:0 auto 16px;max-width:520px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:13px;margin-top:4px}
+svg text{fill:var(--text);font:13px "Segoe UI",system-ui,Arial,sans-serif}
+svg .m{fill:var(--muted);font-size:12px}
+.loop{margin:0 0 16px;padding:0;list-style:none;counter-reset:s}
+.loop li{counter-increment:s;position:relative;border:1px solid var(--line);background:var(--soft);border-radius:4px;padding:8px 12px;margin-bottom:18px}
+.loop li::before{content:counter(s) ". ";font-weight:700}
+.loop li:not(:last-child)::after{content:"↓";position:absolute;bottom:-21px;right:18px;color:var(--muted)}
+.loop li.blank{border:2px dashed var(--accent);background:var(--card);font-weight:700}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.cols{grid-template-columns:1fr;gap:0}section{padding:18px 14px}h1{font-size:24px}table{font-size:14px}th,td{padding:7px 6px}}
+button{font:inherit;font-weight:600;background:var(--accent);color:var(--card);border:0;border-radius:4px;padding:8px 18px;margin-top:6px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.right{background:var(--okbg)!important;border-color:var(--ok)!important}
+.wrong{background:var(--badbg)!important;border-color:var(--bad)!important}
+.answer{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.answer[hidden]{display:none}
+.verdict{font-weight:700;margin:0 0 4px}
+.answer p{margin:0 0 8px}
+.src{color:var(--muted);font-size:13px}
+footer{color:var(--muted);font-size:14px;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="course">רשתות תקשורת למרכזי נתונים ובינה מלאכותית · יחידה 3</p>
+  <h1>שאלות חזרה: <bdi dir="ltr">Jupiter Rising</bdi></h1>
+  <p>ארבע שאלות, לכל אחת תשובה נכונה אחת. בוחרים תשובה ולוחצים על "בדיקה" כדי לראות את ההסבר.</p>
+</header>
+
+<section data-correct="c" data-letter="ג">
+  <div class="meta"><b>שאלה 1</b><span>קלה</span></div>
+  <h2><bdi dir="ltr">Firepath</bdi> הוא פרוטוקול הניתוב ש-<bdi>Google</bdi> פיתחה עבור הפבריקים <bdi dir="ltr">Firehose, Watchtower</bdi> ו-<bdi dir="ltr">Saturn</bdi>. איזו שורה מתארת נכון את חלוקת העבודה בו?</h2>
+  <fieldset><legend>תשובות לשאלה 1</legend>
+  <table class="pick">
+    <thead><tr><th></th><th>מי אוסף ומפיץ את מצב הקישורים</th><th>מי מחשב את טבלאות הניתוב</th></tr></thead>
+    <tbody>
+      <tr data-v="a"><td class="sel"><label><input type="radio" name="q1" value="a">א</label></td><td>ה-<bdi dir="ltr">Firepath master</bdi></td><td>ה-<bdi dir="ltr">Firepath master</bdi></td></tr>
+      <tr data-v="b"><td class="sel"><label><input type="radio" name="q1" value="b">ב</label></td><td>כל מתג, בהצפה לשכניו</td><td>כל מתג לעצמו</td></tr>
+      <tr data-v="c"><td class="sel"><label><input type="radio" name="q1" value="c">ג</label></td><td>ה-<bdi dir="ltr">Firepath master</bdi></td><td>כל מתג לעצמו</td></tr>
+      <tr data-v="d"><td class="sel"><label><input type="radio" name="q1" value="d">ד</label></td><td>כל מתג, בהצפה לשכניו</td><td>ה-<bdi dir="ltr">Firepath master</bdi></td></tr>
+    </tbody>
+  </table>
+  </fieldset>
+  <button type="button">בדיקה</button>
+  <div class="answer" hidden aria-live="polite">
+    <p class="verdict"></p>
+    <p>ההפצה מרוכזת והחישוב מבוזר. כל מתג מדווח ל-<bdi dir="ltr">master</bdi> את מצב הממשקים שלו דרך רשת הבקרה הנפרדת (<bdi dir="ltr">CPN</bdi>). ה-<bdi dir="ltr">master</bdi> בונה <bdi dir="ltr">Link State Database</bdi> ומפיץ אותו לכולם, וכל מתג מחשב ממנו בעצמו מסלולי <bdi dir="ltr">ECMP</bdi> ומתכנת את החומרה שלו. שורה א מתארת בקר ריכוזי מלא ושורה ב ניתוב מבוזר קלאסי כמו <bdi dir="ltr">OSPF</bdi>.</p>
+    <p class="src"><bdi dir="ltr">Singh et al., §5.2</bdi></p>
+  </div>
+</section>
+
+<section data-correct="d" data-letter="ד">
+  <div class="meta"><b>שאלה 2</b><span>קלה</span></div>
+  <h2>מתג בודק שלושה פורטים בעזרת <bdi dir="ltr">Neighbor Discovery (ND)</bdi>. התאימו לכל תצפית את ההסבר המתאים ביותר.</h2>
+  <div class="cols">
+    <table><thead><tr><th>תצפית</th></tr></thead><tbody>
+      <tr><td><b dir="ltr">X</b> · <bdi dir="ltr">PHY DOWN</bdi></td></tr>
+      <tr><td><b dir="ltr">Y</b> · <bdi dir="ltr">PHY UP</bdi>, לא מגיעות הודעות <bdi dir="ltr">ND</bdi></td></tr>
+      <tr><td><b dir="ltr">Z</b> · <bdi dir="ltr">PHY UP</bdi>, מגיעות הודעות <bdi dir="ltr">ND</bdi> מפורט שאינו זה שמופיע ב-<bdi dir="ltr">cluster config</bdi></td></tr>
+    </tbody></table>
+    <table><thead><tr><th>הסבר</th></tr></thead><tbody>
+      <tr><td><b>1</b> · הכבל מחובר לפורט הלא נכון</td></tr>
+      <tr><td><b>2</b> · אין אות פיזי בקו (כבל מנותק או קרוע)</td></tr>
+      <tr><td><b>3</b> · התוכנה במתג השכן קרסה</td></tr>
+    </tbody></table>
+  </div>
+  <fieldset><legend>תשובות לשאלה 2</legend>
+    <label class="opt" data-v="a"><input type="radio" name="q2" value="a"><span class="k">א</span><bdi dir="ltr">X→3, Y→2, Z→1</bdi></label>
+    <label class="opt" data-v="b"><input type="radio" name="q2" value="b"><span class="k">ב</span><bdi dir="ltr">X→2, Y→1, Z→3</bdi></label>
+    <label class="opt" data-v="c"><input type="radio" name="q2" value="c"><span class="k">ג</span><bdi dir="ltr">X→1, Y→3, Z→2</bdi></label>
+    <label class="opt" data-v="d"><input type="radio" name="q2" value="d"><span class="k">ד</span><bdi dir="ltr">X→2, Y→3, Z→1</bdi></label>
+  </fieldset>
+  <button type="button">בדיקה</button>
+  <div class="answer" hidden aria-live="polite">
+    <p class="verdict"></p>
+    <p><bdi dir="ltr">PHY</bdi> משקף את האות הפיזי, ו-<bdi dir="ltr">ND</bdi> הוא תוכנה שרצה מעליו. כשהתוכנה בשכן קורסת החומרה שלו עדיין משדרת, ולכן <bdi dir="ltr">PHY UP</bdi> בלי הודעות. <bdi dir="ltr">ND</bdi> גם משווה את השכן שהתגלה לשכן הצפוי לפי התצורה, וכך מגלה חיווט שגוי. פורט נכנס לניתוב רק כשהוא גם <bdi dir="ltr">PHY UP</bdi> וגם <bdi dir="ltr">ND UP</bdi>. כך <bdi dir="ltr">ND</bdi> משמש גם לאימות חיווט וגם כ-<bdi dir="ltr">keepalive</bdi>.</p>
+    <p class="src"><bdi dir="ltr">Singh et al., §5.2 (Neighbor Discovery)</bdi></p>
+  </div>
+</section>
+
+<section data-correct="b" data-letter="ב">
+  <div class="meta"><b>שאלה 3</b><span>קשה</span></div>
+  <h2>בפבריק <bdi dir="ltr">Jupiter</bdi> בגודלו המלא, לכל <bdi dir="ltr">Aggregation Block</bdi> יש 512 קישורים כלפי מעלה, והם מתחלקים שווה בשווה בין 256 <bdi dir="ltr">Spine Blocks</bdi>. כמה קישורים מגיעים לכל <bdi dir="ltr">Spine Block</bdi>, ולמה זה חשוב?</h2>
+  <figure>
+    <svg viewBox="0 0 440 190" direction="ltr" role="img" aria-label="256 Spine Blocks מעל 64 Aggregation Blocks. מספר הקישורים בין זוג בלוקים מסומן בסימן שאלה">
+      <path d="M56 56L56 130M56 56L178 130M56 56L384 130M178 56L56 130M178 56L384 130M384 56L56 130M384 56L178 130M384 56L384 130" stroke="var(--line)" fill="none"/>
+      <path d="M178 56L178 130" stroke="var(--accent)" stroke-width="5" fill="none"/>
+      <g fill="var(--soft)" stroke="var(--text)">
+        <rect x="4" y="18" width="104" height="38" rx="3"/><rect x="126" y="18" width="104" height="38" rx="3"/><rect x="332" y="18" width="104" height="38" rx="3"/>
+        <rect x="4" y="130" width="104" height="38" rx="3"/><rect x="126" y="130" width="104" height="38" rx="3"/><rect x="332" y="130" width="104" height="38" rx="3"/>
+      </g>
+      <g text-anchor="middle">
+        <text x="56" y="42">Spine 1</text><text x="178" y="42">Spine 2</text><text x="384" y="42">Spine 256</text>
+        <text x="56" y="154">Agg 1</text><text x="178" y="154">Agg 2</text><text x="384" y="154">Agg 64</text>
+        <text x="281" y="42">· · ·</text><text x="281" y="154">· · ·</text>
+      </g>
+      <rect x="188" y="80" width="28" height="26" rx="3" fill="var(--card)" stroke="var(--accent)"/>
+      <text x="202" y="98" text-anchor="middle">?</text>
+      <text class="m" x="56" y="184" text-anchor="middle">512 × 40G up</text>
+    </svg>
+  </figure>
+  <fieldset><legend>תשובות לשאלה 3</legend>
+    <label class="opt" data-v="a"><input type="radio" name="q3" value="a"><span class="k">א</span><span>קישור אחד, כדי לפזר את התעבורה על יותר <bdi dir="ltr">Spine Blocks</bdi></span></label>
+    <label class="opt" data-v="b"><input type="radio" name="q3" value="b"><span class="k">ב</span><span>שני קישורים, כדי שאם אחד נופל, השני עדיין מחבר בין שני הבלוקים</span></label>
+    <label class="opt" data-v="c"><input type="radio" name="q3" value="c"><span class="k">ג</span><span>שני קישורים, אחד לתעבורה שעולה ואחד לתעבורה שיורדת</span></label>
+    <label class="opt" data-v="d"><input type="radio" name="q3" value="d"><span class="k">ד</span><span>ארבעה קישורים, כדי להגדיל את רוחב הפס בין הבלוקים</span></label>
+  </fieldset>
+  <button type="button">בדיקה</button>
+  <div class="answer" hidden aria-live="polite">
+    <p class="verdict"></p>
+    <p><bdi dir="ltr">512 / 256 = 2</bdi>. <bdi>Google</bdi> הגבילה את הפבריק ל-64 <bdi dir="ltr">Aggregation Blocks</bdi> כדי שגם בגודל המרבי יהיו לכל זוג בלוקים שני קישורים. כשאחד מהם נופל, התקלה מטופלת מקומית דרך השני. כל קישור עובד בשני הכיוונים.</p>
+    <p class="src"><bdi dir="ltr">Singh et al., §3.3</bdi></p>
+  </div>
+</section>
+
+<section data-correct="a" data-letter="א">
+  <div class="meta"><b>שאלה 4</b><span>קשה</span></div>
+  <h2>אחרי תקלת חשמל כל הפבריק אותחל בבת אחת, והניתוב לא התייצב בלי התערבות ידנית. באיור חסר שלב אחד בלולאה שנוצרה. מהו?</h2>
+  <ol class="loop">
+    <li>כל המתגים עולים יחד, ויש גל של חישובי ניתוב</li>
+    <li class="blank">?</li>
+    <li>קישורים תקינים מדווחים כנופלים, ואחר כך כחוזרים</li>
+    <li>כל שינוי כזה מוסיף חישובי ניתוב, והלולאה חוזרת לשלב 2</li>
+  </ol>
+  <fieldset><legend>תשובות לשאלה 4</legend>
+    <label class="opt" data-v="a"><input type="radio" name="q4" value="a"><span class="k">א</span><span><bdi dir="ltr">ND</bdi> לא עונה בזמן לפעימות, כי הוא וחישוב הניתוב חולקים מעבד חלש</span></label>
+    <label class="opt" data-v="b"><input type="radio" name="q4" value="b"><span class="k">ב</span><span>ה-<bdi dir="ltr">Firepath master</bdi> קורס, ואף <bdi dir="ltr">master</bdi> אחר לא מחליף אותו</span></label>
+    <label class="opt" data-v="c"><input type="radio" name="q4" value="c"><span class="k">ג</span><span>כבלים מתחברים מחדש לפורטים הלא נכונים, ונוצרות לולאות</span></label>
+    <label class="opt" data-v="d"><input type="radio" name="q4" value="d"><span class="k">ד</span><span>הבאפרים הקטנים של המתגים מתמלאים, ועדכוני ה-<bdi dir="ltr">LSD</bdi> נזרקים</span></label>
+  </fieldset>
+  <button type="button">בדיקה</button>
+  <div class="answer" hidden aria-live="polite">
+    <p class="verdict"></p>
+    <p><bdi dir="ltr">ND</bdi> וחישוב הניתוב רצים על אותו מעבד קטן במתג. כשהניתוב עמוס, התשובות לפעימות מתאחרות, והשכנים מסיקים שהקישור נפל. <bdi>Google</bdi> ייצבה את הרשת בהעלאה ידנית של כמה בלוקים בכל פעם, ובהמשך כיוונה את טיימרי הפעימות והורידה עדיפות לתהליכים לא קריטיים.</p>
+    <p class="src"><bdi dir="ltr">Singh et al., §6.2</bdi></p>
+  </div>
+</section>
+
+<footer><bdi dir="ltr">Singh et al., "Jupiter Rising: A Decade of Clos Topologies and Centralized Control in Google's Datacenter Network"</bdi>. מספרי הסעיפים לפי גרסת <bdi dir="ltr">CACM 2016</bdi>.</footer>
+</main>
+<script>
+document.querySelectorAll('section[data-correct]').forEach(function (s) {
+  var ok = s.dataset.correct;
+  var items = s.querySelectorAll('[data-v]');
+  var verdict = s.querySelector('.verdict');
+  var answer = s.querySelector('.answer');
+  function picked() { var r = s.querySelector('input:checked'); return r ? r.value : null; }
+  function mark() {
+    var p = picked();
+    items.forEach(function (el) {
+      var cells = el.tagName === 'TR' ? el.children : [el];
+      Array.prototype.forEach.call(cells, function (c) {
+        c.classList.toggle('right', el.dataset.v === ok);
+        c.classList.toggle('wrong', el.dataset.v === p && p !== ok);
+      });
+    });
+    verdict.textContent = (p === null ? '' : p === ok ? 'נכון. ' : 'לא מדויק. ') + 'התשובה הנכונה: ' + s.dataset.letter;
+    answer.hidden = false;
+  }
+  s.querySelector('button').addEventListener('click', mark);
+  s.addEventListener('change', function () { if (!answer.hidden) mark(); });
+  s.querySelectorAll('tbody tr[data-v]').forEach(function (tr) {
+    tr.addEventListener('click', function (e) {
+      if (e.target.closest('label')) return;
+      var r = tr.querySelector('input'); r.checked = true;
+      r.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+});
+</script>
+</body>
+</html>

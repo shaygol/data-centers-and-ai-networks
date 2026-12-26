@@ -44,6 +44,7 @@ every switch as a button, so nothing depends on tapping a small box on the map.
 | `public/instructor.html`, `js/instructor.js` | Class results |
 | `supabase/submissions.sql`, `homework.sql` | Tables and functions (run once in the Supabase SQL Editor) |
 | `public/lesson.html` | The lesson deck: agenda, passages, labs and both versions of the paper, in one self-contained page (served at `/lesson.html`). Built from `../lesson-deck/` with `npm run build:v2`; don't edit it by hand |
+| `public/quiz.html` | Four multiple-choice review questions on the unit, with explanations (served at `/quiz.html`) |
 | `public/lesson-map.html` | Lesson map: the plan of the class as bubbles and links (not linked from the game) |
 | `supabase/lesson_map.sql` | Tables and functions of the lesson map |
 | `tools/gen_puzzle.py` | Generates `puzzle.js` from the cluster model |
