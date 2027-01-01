@@ -117,36 +117,18 @@ footer{color:var(--muted);font-size:14px;margin-top:28px}
 
 <section data-correct="b" data-letter="ב">
   <div class="meta"><b>שאלה 3</b><span>קשה</span></div>
-  <h2>בפבריק <bdi dir="ltr">Jupiter</bdi> בגודלו המלא, לכל <bdi dir="ltr">Aggregation Block</bdi> יש 512 קישורים כלפי מעלה, והם מתחלקים שווה בשווה בין 256 <bdi dir="ltr">Spine Blocks</bdi>. כמה קישורים מגיעים לכל <bdi dir="ltr">Spine Block</bdi>, ולמה זה חשוב?</h2>
-  <figure>
-    <svg viewBox="0 0 440 190" direction="ltr" role="img" aria-label="256 Spine Blocks מעל 64 Aggregation Blocks. מספר הקישורים בין זוג בלוקים מסומן בסימן שאלה">
-      <path d="M56 56L56 130M56 56L178 130M56 56L384 130M178 56L56 130M178 56L384 130M384 56L56 130M384 56L178 130M384 56L384 130" stroke="var(--line)" fill="none"/>
-      <path d="M178 56L178 130" stroke="var(--accent)" stroke-width="5" fill="none"/>
-      <g fill="var(--soft)" stroke="var(--text)">
-        <rect x="4" y="18" width="104" height="38" rx="3"/><rect x="126" y="18" width="104" height="38" rx="3"/><rect x="332" y="18" width="104" height="38" rx="3"/>
-        <rect x="4" y="130" width="104" height="38" rx="3"/><rect x="126" y="130" width="104" height="38" rx="3"/><rect x="332" y="130" width="104" height="38" rx="3"/>
-      </g>
-      <g text-anchor="middle">
-        <text x="56" y="42">Spine 1</text><text x="178" y="42">Spine 2</text><text x="384" y="42">Spine 256</text>
-        <text x="56" y="154">Agg 1</text><text x="178" y="154">Agg 2</text><text x="384" y="154">Agg 64</text>
-        <text x="281" y="42">· · ·</text><text x="281" y="154">· · ·</text>
-      </g>
-      <rect x="188" y="80" width="28" height="26" rx="3" fill="var(--card)" stroke="var(--accent)"/>
-      <text x="202" y="98" text-anchor="middle">?</text>
-      <text class="m" x="56" y="184" text-anchor="middle">512 × 40G up</text>
-    </svg>
-  </figure>
+  <h2>ב-<bdi dir="ltr">Firepath</bdi> רצים כמה מועמדי <bdi dir="ltr">master</bdi> על מתגי <bdi dir="ltr">spine</bdi> נבחרים, ומנגנון הבחירה (<bdi dir="ltr">FMRP</bdi>) מוגדר כ"דביק" (<bdi dir="ltr">sticky</bdi>). מה קורה במקרה של נתק (<bdi dir="ltr">partition</bdi>) ברשת הבקרה (<bdi dir="ltr">CPN</bdi>), ומדוע הבחירה היא <bdi dir="ltr">sticky</bdi>?</h2>
   <fieldset><legend>תשובות לשאלה 3</legend>
-    <label class="opt" data-v="a"><input type="radio" name="q3" value="a"><span class="k">א</span><span>קישור אחד, כדי לפזר את התעבורה על יותר <bdi dir="ltr">Spine Blocks</bdi></span></label>
-    <label class="opt" data-v="b"><input type="radio" name="q3" value="b"><span class="k">ב</span><span>שני קישורים, כדי שאם אחד נופל, השני עדיין מחבר בין שני הבלוקים</span></label>
-    <label class="opt" data-v="c"><input type="radio" name="q3" value="c"><span class="k">ג</span><span>שני קישורים, אחד לתעבורה שעולה ואחד לתעבורה שיורדת</span></label>
-    <label class="opt" data-v="d"><input type="radio" name="q3" value="d"><span class="k">ד</span><span>ארבעה קישורים, כדי להגדיל את רוחב הפס בין הבלוקים</span></label>
+    <label class="opt" data-v="a"><input type="radio" name="q3" value="a"><span class="k">א</span><span>החצי המנותק מפסיק לנתב לחלוטין עד תיקון ה-<bdi dir="ltr">CPN</bdi>, והבחירה היא <bdi dir="ltr">sticky</bdi> כדי לחסוך הודעות <bdi dir="ltr">keepalive</bdi></span></label>
+    <label class="opt" data-v="b"><input type="radio" name="q3" value="b"><span class="k">ב</span><span>כל צד שאינו שומע <bdi dir="ltr">keepalive</bdi> בוחר לעצמו <bdi dir="ltr">master</bdi> (מצב <bdi dir="ltr">multi-master</bdi> שמקפיץ התראה), והבחירה <bdi dir="ltr">sticky</bdi> כדי שמועמד בעייתי לא יגרום ל-<bdi dir="ltr">churn</bdi></span></label>
+    <label class="opt" data-v="c"><input type="radio" name="q3" value="c"><span class="k">ג</span><span>ה-<bdi dir="ltr">CPN</bdi> מעביר אוטומטית את תעבורת הבקרה אל קישורי הדאטה (<bdi dir="ltr">in-band</bdi>) כדי למנוע פיצול, והבחירה <bdi dir="ltr">sticky</bdi> לשמירת גרסת <bdi dir="ltr">LSD</bdi> אחידה</span></label>
+    <label class="opt" data-v="d"><input type="radio" name="q3" value="d"><span class="k">ד</span><span>מועמד עם ה-<bdi dir="ltr">IP</bdi> הגבוה ביותר מדיח מיד את ה-<bdi dir="ltr">master</bdi> הפעיל כשהוא חוזר לרשת, והבחירה <bdi dir="ltr">sticky</bdi> רק בזמן אתחול מלא</span></label>
   </fieldset>
   <button type="button">בדיקה</button>
   <div class="answer" hidden aria-live="polite">
     <p class="verdict"></p>
-    <p><bdi dir="ltr">512 / 256 = 2</bdi>. <bdi>Google</bdi> הגבילה את הפבריק ל-64 <bdi dir="ltr">Aggregation Blocks</bdi> כדי שגם בגודל המרבי יהיו לכל זוג בלוקים שני קישורים. כשאחד מהם נופל, התקלה מטופלת מקומית דרך השני. כל קישור עובד בשני הכיוונים.</p>
-    <p class="src"><bdi dir="ltr">Singh et al., §3.3</bdi></p>
+    <p>ב-<bdi dir="ltr">FMRP</bdi>, מועמד עובר למצב בחירות רק אם אינו שומע <bdi dir="ltr">keepalive</bdi> מ-<bdi dir="ltr">master</bdi> פעיל, ולכן פיצול של ה-<bdi dir="ltr">CPN</bdi> עלול ליצור שני <bdi dir="ltr">masters</bdi> במקביל ולהקפיץ התראה להתערבות ידנית. הבחירה היא <bdi dir="ltr">sticky</bdi> כדי שמועמד מתנדנד או תקול לא יגרום לחילופי <bdi dir="ltr">master</bdi> תכופים ול-<bdi dir="ltr">churn</bdi> ברשת.</p>
+    <p class="src"><bdi dir="ltr">Singh et al., §5.2.4</bdi></p>
   </div>
 </section>
 
